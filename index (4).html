@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>کارت‌های ادیب امانی</title>
+<meta name="claude:search" content="صفحه‌ی کارت‌های بانکی ادیب امانی: مسکن، ملت، شهر و پاسارگاد. هر بانک یک رنگ دارد، با کلیک کارت برمی‌گردد و شماره‌ی کارت و شماره‌ی شبا با یک دکمه کپی می‌شوند.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@400;600;700&display=swap">
+<style>
+:root{--c:#FF8A00;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff;font-family:'Vazirmatn',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:440px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top,0px)) 16px calc(36px + env(safe-area-inset-bottom,0px))}
+h1{font-size:15px;font-weight:600;color:rgba(255,255,255,.55);margin:0 0 18px;text-align:center}
+.scene{container-type:inline-size;perspective:1400px}
+.card{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1);cursor:pointer;border:0;padding:0;background:none;display:block;color:#fff;font:inherit;text-align:inherit}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px -12px color-mix(in srgb,var(--c) 45%,transparent),0 2px 0 rgba(255,255,255,.18) inset;border:1px solid rgba(255,255,255,.18)}
+.front{background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.28),transparent 55%),linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000))}
+.back{transform:rotateY(180deg);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 25%,#000))}
+.num{direction:ltr;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.bank{position:absolute;right:6.5cqw;top:6cqw;font-size:5.6cqw;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.chip{position:absolute;left:6.5cqw;top:19cqw;width:11.5cqw}
+.nfc{position:absolute;left:21cqw;top:20cqw;width:7cqw;opacity:.85}
+.fnum{position:absolute;left:0;right:0;top:36cqw;text-align:center;font-size:6.1cqw;font-weight:700;letter-spacing:.05em;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 1px rgba(0,0,0,.35)}
+.fname{position:absolute;right:6.5cqw;bottom:6cqw;font-size:4.8cqw;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.circ{position:absolute;left:6.5cqw;bottom:5.2cqw;width:13cqw}
+.stripe{position:absolute;left:0;right:0;top:7cqw;height:11cqw;background:#0b0b0b}
+.blab{position:absolute;right:6.5cqw;font-size:3.1cqw;opacity:.7}
+.bval{position:absolute;right:6.5cqw;font-size:4.6cqw;font-weight:600}
+.bnum{position:absolute;left:6.5cqw;right:6.5cqw;text-align:left;font-weight:600;letter-spacing:.04em}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#0e0e0f;color:rgba(255,255,255,.7);font:600 13px 'Vazirmatn',sans-serif;cursor:pointer}
+.tab i{width:14px;height:14px;border-radius:50%;background:var(--d)}
+.tab[aria-selected=true]{border-color:var(--d);color:#fff;background:#151517}
+.hint{text-align:center;font-size:12px;color:rgba(255,255,255,.4);margin:10px 0 18px}
+.panel{background:#0e0e0f;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:4px 16px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0}
+.row+.row{border-top:1px solid rgba(255,255,255,.08)}
+.txt{flex:1;min-width:0}
+.lbl{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:5px}
+.val{font-size:16px;font-weight:600;letter-spacing:.03em;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.val.sh{font-size:14px}
+.none{font-size:13px;color:rgba(255,255,255,.35)}
+.cp{flex:none;border:0;border-radius:11px;padding:10px 16px;min-width:84px;background:var(--c);color:#fff;font:600 14px 'Vazirmatn',sans-serif;cursor:pointer}
+.cp:active{filter:brightness(.9)}
+.owner{font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1>کارت‌های ادیب امانی</h1>
+  <div class="scene"><button class="card" id="card" aria-label="برگرداندن کارت"></button></div>
+  <div class="hint">برای دیدن پشت کارت، روی آن بزنید</div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="panel">
+    <div class="row"><div class="txt"><div class="lbl">دارنده‌ی کارت</div><div class="owner">ادیب امانی</div></div></div>
+    <div class="row"><div class="txt"><div class="lbl">شماره کارت</div><div class="val num" id="vc"></div></div><button class="cp" id="cc">کپی</button></div>
+    <div class="row" id="sr"><div class="txt"><div class="lbl">شماره شبا</div><div class="val sh num" id="vs"></div><div class="none" id="ns">شماره شبا برای این کارت ثبت نشده است</div></div><button class="cp" id="cs">کپی</button></div>
+  </div>
+</div>
+<script>
+const NAME='ادیب امانی';
+const D=[
+ {b:'بانک مسکن',c:'#FF8A00',n:'6280231575036412',s:'IR310140040000152902633311'},
+ {b:'بانک ملت',c:'#E5322D',n:'6104331047131009',s:'IR970120020000002917337731'},
+ {b:'بانک شهر',c:'#2F6BFF',n:'5047061029179740',s:'IR140610000000400808229666'},
+ {b:'بانک پاسارگاد',c:'#E0A800',n:'5022291626880676',s:''}
+];
+const g4=s=>s.replace(/(\d{4})(?=\d)/g,'$1 ');
+const gs=s=>s?'IR'+s.slice(2).replace(/(\d{4})(?=\d)/g,'$1 '):'';
+const CHIP='<svg class="chip" viewBox="0 0 60 60" fill="none"><defs><linearGradient id="g" x1="30" y1="8" x2="30" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient></defs><path fill-rule="evenodd" clip-rule="evenodd" d="M20 8H40V14C40.0016 14.5299 40.2128 15.0377 40.5875 15.4125C40.9623 15.7872 41.4701 15.9984 42 16H59V24H42C41.4701 24.0016 40.9623 24.2128 40.5875 24.5875C40.2128 24.9623 40.0016 25.4701 40 26V52H20V8ZM18 8H8.00039C4.47435 8 1.56576 10.6083 1.08 14H18V8ZM1 16V24V26V34V36V44H18V36H1V34H18V26H1V24H18V16H1ZM1.08 46C1.56576 49.3917 4.47435 52 8.00039 52H18V46H1.08ZM42 14V8H52.0004C55.5264 8 58.4342 10.6084 58.92 14H42ZM59 26H42V34H59V26ZM59 36H42V44H59V36ZM52.0004 52H42V46H58.92C58.4342 49.3916 55.5264 52 52.0004 52Z" fill="url(#g)"/></svg>';
+const NFC='<svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 6c3 3.5 3 8.5 0 12"/><path d="M12 4c4.5 5 4.5 11 0 16"/><path d="M16 2c6 6.5 6 13.5 0 20"/></svg>';
+const CIRC='<svg class="circ" viewBox="0 0 42 26"><circle cx="13" cy="13" r="12" fill="rgba(255,255,255,.55)"/><circle cx="29" cy="13" r="12" fill="rgba(255,255,255,.32)" stroke="rgba(255,255,255,.6)"/></svg>';
+const $=id=>document.getElementById(id),card=$('card'),tabs=$('tabs');
+let cur=0;
+D.forEach((d,i)=>{const t=document.createElement('button');t.className='tab';t.setAttribute('role','tab');t.style.setProperty('--d',d.c);t.innerHTML='<i></i>'+d.b.replace('بانک ','');t.onclick=()=>show(i);tabs.appendChild(t)});
+function show(i){
+  cur=i;const d=D[i];
+  document.documentElement.style.setProperty('--c',d.c);
+  card.classList.remove('flipped');
+  card.innerHTML=
+   '<div class="face front">'+CHIP+NFC+'<div class="bank">'+d.b+'</div><div class="fnum num">'+g4(d.n)+'</div><div class="fname">'+NAME+'</div>'+CIRC+'</div>'+
+   '<div class="face back"><div class="stripe"></div>'+
+   '<div class="blab" style="top:25cqw">دارنده‌ی کارت</div><div class="bval" style="top:30cqw">'+NAME+'</div>'+
+   '<div class="blab" style="top:41cqw">شماره کارت</div><div class="bnum num" style="top:45cqw;font-size:5.2cqw">'+g4(d.n)+'</div>'+
+   (d.s?'<div class="blab" style="top:55cqw">شماره شبا</div><div class="bnum num" style="top:59cqw;font-size:3.4cqw">'+gs(d.s)+'</div>':'')+
+   '</div>';
+  $('vc').textContent=g4(d.n);
+  $('vs').textContent=gs(d.s);$('vs').style.display=d.s?'':'none';
+  $('ns').style.display=d.s?'none':'';$('cs').style.display=d.s?'':'none';
+  [...tabs.children].forEach((t,k)=>t.setAttribute('aria-selected',k===i));
+}
+card.onclick=()=>card.classList.toggle('flipped');
+async function copy(btn,text){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+  if(!ok){try{const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}}
+  btn.textContent=ok?'کپی شد ✓':'ناموفق';
+  setTimeout(()=>btn.textContent='کپی',1600);
+}
+$('cc').onclick=e=>copy(e.currentTarget,D[cur].n);
+$('cs').onclick=e=>copy(e.currentTarget,D[cur].s);
+show(0);
+</script>
+</body>
+</html>
